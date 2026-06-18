@@ -12,6 +12,22 @@ export const TOOL_CONDITIONS = ['全新', '九成新', '良好', '有使用痕�
 
 export const TOOL_STATUSES = ['可借用', '已借出', '维护中'];
 
+export const PRICING_TYPES = ['免费', '押金', '日租'];
+
+export const SHARE_COUNT_RANGES = [
+  { label: '0-5 次', value: '0-5', min: 0, max: 5 },
+  { label: '6-15 次', value: '6-15', min: 6, max: 15 },
+  { label: '16 次以上', value: '16+', min: 16, max: Infinity }
+];
+
+export const GOOD_RATE_RANGES = [
+  { label: '90% 以上', value: '90+', min: 90, max: 100 },
+  { label: '80%-89%', value: '80-89', min: 80, max: 89 },
+  { label: '70%-79%', value: '70-79', min: 70, max: 79 },
+  { label: '60%-69%', value: '60-69', min: 60, max: 69 },
+  { label: '60% 以下', value: 'below-60', min: 0, max: 59 }
+];
+
 export const INITIAL_TOOLS = [
   {
     id: 'tool-drill',

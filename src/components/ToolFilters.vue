@@ -1,5 +1,5 @@
 <script setup>
-import { TOOL_CATEGORIES, TOOL_STATUSES } from '../constants/toolOptions';
+import { TOOL_CATEGORIES, TOOL_STATUSES, TOOL_CONDITIONS, PRICING_TYPES, SHARE_COUNT_RANGES, GOOD_RATE_RANGES } from '../constants/toolOptions';
 
 defineProps({
   modelValue: {
@@ -55,6 +55,34 @@ const emit = defineEmits(['update:modelValue', 'clear']);
           placeholder="名称、费用、联系人"
           @input="$emit('update:modelValue', { ...modelValue, keyword: $event.target.value })"
         />
+      </label>
+      <label>
+        新旧程度
+        <select :value="modelValue.condition" @change="$emit('update:modelValue', { ...modelValue, condition: $event.target.value })">
+          <option value="全部">全部</option>
+          <option v-for="condition in TOOL_CONDITIONS" :key="condition" :value="condition">{{ condition }}</option>
+        </select>
+      </label>
+      <label>
+        费用类型
+        <select :value="modelValue.pricingType" @change="$emit('update:modelValue', { ...modelValue, pricingType: $event.target.value })">
+          <option value="全部">全部</option>
+          <option v-for="type in PRICING_TYPES" :key="type" :value="type">{{ type }}</option>
+        </select>
+      </label>
+      <label>
+        共享次数
+        <select :value="modelValue.shareCountRange" @change="$emit('update:modelValue', { ...modelValue, shareCountRange: $event.target.value })">
+          <option value="全部">全部</option>
+          <option v-for="range in SHARE_COUNT_RANGES" :key="range.value" :value="range.value">{{ range.label }}</option>
+        </select>
+      </label>
+      <label>
+        发布者好评率
+        <select :value="modelValue.goodRateRange" @change="$emit('update:modelValue', { ...modelValue, goodRateRange: $event.target.value })">
+          <option value="全部">全部</option>
+          <option v-for="range in GOOD_RATE_RANGES" :key="range.value" :value="range.value">{{ range.label }}</option>
+        </select>
       </label>
     </div>
   </section>
